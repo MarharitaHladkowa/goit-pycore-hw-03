@@ -1,0 +1,5 @@
+
+from datetime import datetime 
+def get_days_from_today(date_str):
+    date_format =date_str.strftime("%Y-%m-%d") 
+  
