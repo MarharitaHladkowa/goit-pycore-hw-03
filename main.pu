@@ -31,5 +31,15 @@ print(get_ticket_numbers(1, 49, 6))
 
 #Третє завдання
 
-def normalize_phone(phone_number):
+import re
+
+text = "Вивчення Python може бути веселим."
+pattern = "Python"
+match = re.search(pattern, text)
+
+if match:
+    print("Знайдено:", match.group())
+else:
+    print("Не знайдено.")
+
     
