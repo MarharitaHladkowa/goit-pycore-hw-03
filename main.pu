@@ -33,15 +33,14 @@ print(get_ticket_numbers(1, 49, 6))
 
 import re
 
-email = "username@domain.com"
-pattern = r"(\w+)@(\w+\.\w+)"
-match = re.search(pattern, email)
+import re
 
-if match:
-    user_name = match.group(1)
-    domain_name = match.group(2)
-    print("Ім'я користувача:", user_name)
-    print("Домен:", domain_name)
+text = "Рік 2023 був складнішим, ніж 2022"
+pattern = r"\d+"
+matches = re.findall(pattern, text)
+
+print(matches)
+
 
 
     
