@@ -1,7 +1,7 @@
 
 
 from datetime import datetime
-import random
+import random, re
 
 
 #Перше завдання
@@ -28,6 +28,8 @@ def get_ticket_numbers(min_num, max_num, quantity):
     else:
         return []
 print(get_ticket_numbers(1, 49, 6))
-        
-        
+
+#Третє завдання
+
+def normalize_phone(phone_number):
     
