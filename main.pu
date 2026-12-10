@@ -31,20 +31,26 @@ print(get_ticket_numbers(1, 49, 6))
 
 #Третє завдання
 
-import re
+def normalize_phone(phone_number):
+    digits = re.sub(r"\D", "", phone_number)
 
-phone = """
-        Михайло Куліш: 050-171-1634
-        Вікторія Кущ: 063-134-1729
-        Оксана Гавриленко: 068-234-5612
-        """
-pattern = r"(\d{3})-(\d{3})-(\d{4})"
-replacement = r"(\1) \2-\3"
-formatted_phone = re.sub(pattern, replacement, phone)
+    if digits.startswith("380") and len(digits) == 12:
+        return "+" + digits
 
-print(formatted_phone)
+    if digits.startswith("0") and len(digits) == 10:
+        return "+38" + digits
+
+    return ""
 
 
+raw_numbers = [
+    "050-171-1634",
+    "+38(050)1234567",
+    "380501234567",
+    "063 134 1729",
+    "0682345612",
+]
 
+sanitized_numbers = [normalize_phone(number) for number in raw_numbers]
 
-    
+print(sanitized_numbers)
