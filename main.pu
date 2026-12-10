@@ -33,13 +33,15 @@ print(get_ticket_numbers(1, 49, 6))
 
 import re
 
-text = "Вивчення Python може бути веселим."
-pattern = "Python"
-match = re.search(pattern, text)
+email = "username@domain.com"
+pattern = r"(\w+)@(\w+\.\w+)"
+match = re.search(pattern, email)
 
 if match:
-    print("Знайдено:", match.group())
-else:
-    print("Не знайдено.")
+    user_name = match.group(1)
+    domain_name = match.group(2)
+    print("Ім'я користувача:", user_name)
+    print("Домен:", domain_name)
+
 
     
